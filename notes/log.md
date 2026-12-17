@@ -30,3 +30,10 @@
 - 长输出 max_tokens=256 全 9 任务：F16 baseline median 80.6 / mean 80.4 tok/s；F16+DSpark(n2,p0) median 131.9 / mean 115.3（median +63.6%）；Q4 baseline median 183.8 / mean 184.0。任务：math_mul 1.67×、math_train 1.75×、code_fib 1.67×、code_pal 1.64×、qa_sky 1.31×、qa_tcp 1.35×、struct_paris 1.82×、zh_quantum 0.84×、fr_lfm 0.86×。完整 sha256 7/9 与 baseline 一致；code_pal 与 qa_tcp 在长输出出现同义改写差异（约 char 232 / 716 分叉）；同配置重复 2 次 DSpark 输出完全一致（deterministic），归因于批量验证数值路径与逐 token 解码差异在 Vulkan 上触发近票翻转（与社区 Vulkan 报告一致），非随机/状态错误。
 - 策略级分析脚本 `experiments/analyze_policies.py` 输出 `results/2026-12-17-policy-analysis.md`：mt64/256 下 Q4 baseline 全部任务最快（median 177.3/183.8）；F16+DSpark vs F16base mean 1.416×/1.434×，oracle F16 路由 mean 1.455×/1.468×；Q4 baseline vs F16+DSpark mean 1.742×/1.726×。核心结论：若 Q4 质量可接受则只用 Q4 baseline（量化 2.29× 优于 DSpark 1.4–1.6×）；仅当必须 F16 精度时用 F16+DSpark 英文任务、多语言回退 F16 baseline；p-min 最优 0–0.2。
 - 写入 `results/2026-12-17-long-memory-policy.md`，README 更新。WP1 主体研究完成，下一步整理公开报告/仓库。
+
+## 2026-12-17 收尾（独立公开仓库）
+
+- 撰写最终技术报告 `REPORT.md`、重建仓库落地页 `README.md`、新增 `LICENSE`（MIT）、`.gitignore`（排除 models/third_party）、`scripts/fetch_llama.ps1`、`scripts/download_models.ps1`、`docs/01-environment.md`。
+- 在 `WP1-confidence-spec-decoding/` 初始化独立 git 仓库（main 分支），提交 `9a01f14`（115 files，含 REPORT/README/scripts/docs/notes/results/raw；不含模型权重与第三方二进制）。
+- 创建并推送公开 GitHub 仓库：https://github.com/Kissshot-2003/lfm3-dspark-rdna1 （public，main 分支）。
+- WP1 研究主体与开源发布完成；根 README 已更新链接。WP2 仍保留在本地，A2 与上游 open PR 重叠不提交、B1 待用户确认后才做公开动作。
