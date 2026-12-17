@@ -1,0 +1,16 @@
+# model weights and third-party binaries (download separately)
+models/
+third_party/
+*.gguf
+*.zip
+
+# python / editor / temp
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+*.tmp
+Thumbs.db
+.DS_Store

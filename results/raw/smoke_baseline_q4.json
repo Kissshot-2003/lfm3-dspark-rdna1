@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "started_utc": "20261217T123610Z",
+    "cmd": [
+      "third_party\\llama-bin-b13373\\llama-server.exe",
+      "-m",
+      "models\\LFM3-1.7B-Q4_K_M.gguf",
+      "-c",
+      "8192",
+      "-np",
+      "1",
+      "-ngl",
+      "99",
+      "-fa",
+      "on",
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8099",
+      "--log-verbosity",
+      "3"
+    ],
+    "target": "models\\LFM3-1.7B-Q4_K_M.gguf",
+    "drafter": null,
+    "config": {
+      "baseline": true,
+      "n_max": null,
+      "n_min": null,
+      "p_min": null,
+      "spec_draft_sampling": null,
+      "max_tokens": 64,
+      "ctx_size": 8192
+    }
+  },
+  "rows": [
+    {
+      "id": "math_mul",
+      "category": "math_reasoning",
+      "ok": true,
+      "prompt_tokens": 32,
+      "completion_tokens": 64,
+      "prompt_n": 31,
+      "cache_n": 1,
+      "prompt_ms": 43.496,
+      "predicted_n": 64,
+      "predicted_ms": 345.235,
+      "predicted_per_second": 182.4843946876765,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_ms": 409.966,
+      "finish_reason": "length",
+      "content_preview": "We need to compute \\(27 \\times 43\\) step by step and show intermediate arithmetic.\n\n**Step 1: Break down 43 into a sum that is easier to multiply.**  \nA common "
+    },
+    {
+      "id": "code_fib",
+      "category": "code",
+      "ok": true,
+      "prompt_tokens": 30,
+      "completion_tokens": 64,
+      "prompt_n": 29,
+      "cache_n": 1,
+      "prompt_ms": 41.109,
+      "predicted_n": 64,
+      "predicted_ms": 348.58,
+      "predicted_per_second": 180.73326065752482,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_ms": 417.37,
+      "finish_reason": "length",
+      "content_preview": "```python\ndef fibonacci(n):\n    \"\"\"\n    Return the nth Fibonacci number using an iterative approach.\n    \n    Parameters:\n    n : int\n        The index of the F"
+    },
+    {
+      "id": "zh_quantum",
+      "category": "multilingual",
+      "ok": true,
+      "prompt_tokens": 26,
+      "completion_tokens": 64,
+      "prompt_n": 25,
+      "cache_n": 1,
+      "prompt_ms": 40.807,
+      "predicted_n": 64,
+      "predicted_ms": 345.647,
+      "predicted_per_second": 182.2668792149216,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_ms": 400.704,
+      "finish_reason": "length",
+      "content_preview": "量子纠缠是指两个或多个粒子之间的量子状态相互关联，使得它们的测量结果在某些情况下呈现出非经典的相关性，即使分开测量时，粒子的状态也无法独立描述。例如，当两颗粒子纠"
+    }
+  ],
+  "aggregate": {
+    "n_ok": 3,
+    "median_predicted_tps": 182.267,
+    "mean_predicted_tps": 181.828,
+    "median_prompt_ms": 41.109,
+    "median_wall_ms": 409.966,
+    "sum_draft_n": 0,
+    "sum_draft_n_accepted": 0,
+    "draft_accept_rate": null,
+    "sum_predicted_n": 192
+  },
+  "server_log": {
+    "mem_and_spec_lines": []
+  }
+}

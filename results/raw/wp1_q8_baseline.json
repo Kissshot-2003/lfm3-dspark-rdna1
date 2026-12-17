@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "started_utc": "20261217T123742Z",
+    "cmd": [
+      "third_party\\llama-bin-b13373\\llama-server.exe",
+      "-m",
+      "models\\LFM3-1.7B-Q8_0.gguf",
+      "-c",
+      "8192",
+      "-np",
+      "1",
+      "-ngl",
+      "99",
+      "-fa",
+      "on",
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8099",
+      "--log-verbosity",
+      "3"
+    ],
+    "target": "models\\LFM3-1.7B-Q8_0.gguf",
+    "drafter": null,
+    "config": {
+      "baseline": true,
+      "n_max": null,
+      "n_min": null,
+      "p_min": null,
+      "spec_draft_sampling": null,
+      "max_tokens": 64,
+      "ctx_size": 8192
+    }
+  },
+  "rows": [
+    {
+      "id": "math_mul",
+      "category": "math_reasoning",
+      "ok": true,
+      "prompt_tokens": 32,
+      "completion_tokens": 64,
+      "prompt_n": 31,
+      "cache_n": 1,
+      "prompt_ms": 42.643,
+      "predicted_n": 64,
+      "predicted_ms": 467.967,
+      "predicted_per_second": 134.62487739520094,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_ms": 531.604,
+      "finish_reason": "length",
+      "content_preview": "We need to compute \\(27 \\times 43\\) step by step and show intermediate arithmetic.\n\n**Method: Use distributive property (break 43 into 40 + 3).**\n\n\\[\n27 \\times "
+    },
+    {
+      "id": "code_fib",
+      "category": "code",
+      "ok": true,
+      "prompt_tokens": 30,
+      "completion_tokens": 64,
+      "prompt_n": 29,
+      "cache_n": 1,
+      "prompt_ms": 41.113,
+      "predicted_n": 64,
+      "predicted_ms": 474.334,
+      "predicted_per_second": 132.817803488681,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_ms": 520.544,
+      "finish_reason": "length",
+      "content_preview": "```python\ndef fibonacci(n):\n    \"\"\"\n    Return the nth Fibonacci number using an iterative approach.\n    \n    Parameters:\n    - n: integer, position in the Fibo"
+    },
+    {
+      "id": "zh_quantum",
+      "category": "multilingual",
+      "ok": true,
+      "prompt_tokens": 26,
+      "completion_tokens": 64,
+      "prompt_n": 25,
+      "cache_n": 1,
+      "prompt_ms": 42.491,
+      "predicted_n": 64,
+      "predicted_ms": 470.121,
+      "predicted_per_second": 134.0080532458665,
+      "draft_n": null,
+      "draft_n_accepted": null,
+      "wall_ms": 529.855,
+      "finish_reason": "length",
+      "content_preview": "量子纠缠是指两个或多个粒子之间的量子状态相互关联，使得对其中一个粒子的测量会瞬间决定另一个粒子的状态，无论它们相距多远。  \n这种关联超越了经典物理的局域性，表现为即"
+    }
+  ],
+  "aggregate": {
+    "n_ok": 3,
+    "median_predicted_tps": 134.008,
+    "mean_predicted_tps": 133.817,
+    "median_prompt_ms": 42.491,
+    "median_wall_ms": 529.855,
+    "sum_draft_n": 0,
+    "sum_draft_n_accepted": 0,
+    "draft_accept_rate": null,
+    "sum_predicted_n": 192
+  },
+  "server_log": {
+    "mem_and_spec_lines": []
+  }
+}
